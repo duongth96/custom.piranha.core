@@ -1,24 +1,20 @@
-const gulp = require('gulp');
-const { gulpEsbuild } = require('gulp-esbuild');
+const { src, dest, series } = require('gulp');
+const esbuild = require('esbuild');
 
-
-var lib = {
-    name: "ezcms-libs.bundle.js",
-    items: [
-        "./node_modules/prism-code-editor/dist/index.js"
-    ]
+async function buildJsLibs() {
+  await esbuild.build({
+    entryPoints: ['assets/src/main.js'], 
+    bundle: true,                             
+    minify: true,                            
+    format: 'iife',                          
+    outfile: 'assets/dist/js/all-libs.min.js',   
+  });
 }
 
-gulp.task("lib-js", function (done) {
-    gulp.src(lib.items)
-        .pipe(gulpEsbuild({
-            outfile: lib.name,
-            bundle: true,
-        }))
-        .pipe(gulp.dest('./assets/dist/libs'));
-    done();
-});
+function copyEditorThemes() {
+  return src('node_modules/prism-code-editor/dist/themes/*.css')
+    .pipe(dest('assets/dist/css/themes'));
+}
 
-
-gulp.task("serve", gulp.parallel(["lib-js"]));
-gulp.task("default", gulp.series("serve"));
+exports.buildEditor = series(buildJsLibs, copyEditorThemes);
+exports.default = exports.buildEditor;

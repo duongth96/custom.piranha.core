@@ -1,0 +1,26 @@
+﻿@using HtmlMoreHelper;
+@model EzCms.blocks.HtmlRawBlock;
+@{
+    var dfWidth = 1920;
+    var html = Model.Html.Value.Value ?? "";
+    var css = Model.Css.Value.Value ?? "";
+    var js = Model.Js.Value.Value ?? "";
+}
+@Html.PartialSectionStyles(
+    @<style>
+        @Html.Raw(css)
+    </style>
+)
+@Html.PartialSectionScripts(
+    @<script>
+        @Html.Raw(js)
+    </script>
+)
+@if (Model.Body.Value.HasTemplate)
+{
+    <partial name="~/@($"assets/cshtml/{Model.Body.Value.TemplateName}")"></partial>
+}
+else
+{
+    @Html.Raw(html)
+}

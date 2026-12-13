@@ -54,8 +54,7 @@ public class Module : IModule
         App.Blocks.Register<CarouselBlock>();
         App.Blocks.Register<HtmlRawBlock>();
 
-        App.Modules.Manager().Scripts.Add("~/manager/ezcms/libs/codemirror.bundle.js");
-        App.Modules.Manager().Scripts.Add("~/manager/ezcms/libs/codemirror-lang.bundle.js");
+        App.Modules.Manager().Scripts.Add("~/manager/ezcms/js/all-libs.min.js");
         App.Modules.Manager().Scripts.Add("~/manager/ezcms/js/code-editor-field.js");
         App.Modules.Manager().Scripts.Add("~/manager/ezcms/js/htmlraw-block.js");
 

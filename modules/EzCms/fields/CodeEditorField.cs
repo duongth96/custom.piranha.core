@@ -8,14 +8,14 @@ namespace EzCms.fields;
 
 public class CodeEditorValue
 {
-    public string Value {get;set;}
-    public EType Type {get;set;}
-
-
-    public enum EType
-    {
-        HTML, CSS, JS
-    }
+    ///<summary>
+    /// Content value
+    ///</sumary>
+    public string Value { get; set; }
+    ///<summary>
+    /// Program language
+    ///</sumary>
+    public string Prolang {get;set;}
 }
 
 
@@ -30,10 +30,10 @@ public class CodeEditorField : IField
     }
     public void Init()
     {
-        
+
     }
 
-    public void InitManager() 
+    public void InitManager()
     {
         // Nothing special for this field
     }
