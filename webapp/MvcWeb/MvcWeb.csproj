@@ -19,4 +19,8 @@
     <ProjectReference Include="..\..\modules\EzCms\EzCms.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="assets\cshtml\" />
+  </ItemGroup>
+
 </Project>

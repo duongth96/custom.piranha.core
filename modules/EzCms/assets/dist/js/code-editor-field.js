@@ -9,17 +9,14 @@ Vue.component("code-editor-field", {
     */
     const langId = this.meta.id.toLowerCase();
     if (this.model.value == null)
-      this.model.value = {
-        value: "",
-        proLang: langId
-      };
+      this.model.value = ""
 
     const editor = window.createCodeEditor('#' + this.uid, {
-      language: langId,
-      theme: 'github-light', // Tên theme tương ứng trong thư mục themes
-      value: this.model.value.value,
+        language: langId,
+        theme: 'github-light', // Tên theme tương ứng trong thư mục themes
+        value: this.model.value,
     }, () => editor.textarea.addEventListener("input", () => {
-      this.model.value.value = editor.value.trim();
+        this.model.value = editor.value.trim();
     }));
 
     console.log(editor);

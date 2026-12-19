@@ -13,21 +13,23 @@ Vue.component("htmlraw-block", {
         }
     },
     computed: {
-        isEmpty: function () {
-            //return piranha.utils.isEmptyText(this.model.body.value);
+        tabs: function () {
+            return this.model.slice(0, 3);
         }
     },
     mounted: function (){
         this.activeTab = this.model[0].meta.id;
+        if (!this.model[3].model.value)
+            this.model[3].model.value = (Math.random() + "").substr(2, 18)+".cshtml";
         console.log(this.uid, this.toolbar, this.model)
     },
     template:
         `
         <div>
             <div class="btn-group" role="group" aria-label="Basic example">
-                <button v-for="item in model" type="button" class="btn" :class="{'btn-secondary':item.meta.id == activeTab, 'btn-light':item.meta.id != activeTab}" @click="chooseTab(item)">{{item.meta.name}}</button>
+                <button :key="item.meta.id" v-for="item in tabs" type="button" class="btn" :class="{'btn-secondary':item.meta.id == activeTab, 'btn-light':item.meta.id != activeTab}" @click="chooseTab(item)">{{item.meta.name}}</button>
             </div>
-            <code-editor-field v-for="item in model" v-if="item.meta.id == activeTab" :uid="item.meta.uid" :toolbar="'tb-'+item.meta.uid" :model="item.model" :meta="item.meta"></code-editor-field>
+            <code-editor-field :key="item.meta.id" v-for="item in tabs" v-if="item.meta.id == activeTab" :uid="item.meta.uid" :toolbar="'tb-'+item.meta.uid" :model="item.model" :meta="item.meta"></code-editor-field>
         </div>
         `
 });
