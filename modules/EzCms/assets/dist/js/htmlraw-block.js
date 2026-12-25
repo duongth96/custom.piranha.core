@@ -23,6 +23,9 @@ Vue.component("htmlraw-block", {
             this.model[3].model.value = (Math.random() + "").substr(2, 18)+".cshtml";
         console.log(this.uid, this.toolbar, this.model)
     },
+    beforeDestroy: function () {
+        console.log("can remove template file")
+    },
     template:
         `
         <div>
